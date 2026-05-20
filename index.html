@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InfraDrift Studio | AI Infrastructure Drift & IaC Remediation Workspace</title>
+<style>
+:root{
+  --bg:#070b12;--card:#0f1826;--text:#f6fbff;--muted:#a8b8ca;--line:rgba(255,255,255,.10);
+  --cyan:#67e8f9;--blue:#8ab4ff;--green:#86efac;--amber:#fcd34d;--red:#fda4af;--violet:#c4b5fd;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  background:
+    radial-gradient(circle at 8% -8%,rgba(103,232,249,.18),transparent 28rem),
+    radial-gradient(circle at 94% 0,rgba(196,181,253,.16),transparent 25rem),
+    radial-gradient(circle at 50% 100%,rgba(134,239,172,.10),transparent 30rem),
+    linear-gradient(180deg,#070b12,#081321 50%,#060911)
+}
+a{text-decoration:none;color:inherit}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+.top{position:sticky;top:0;z-index:10;background:rgba(7,11,18,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:13px;align-items:center;font-weight:900}
+.logo{width:43px;height:43px;border-radius:16px;background:linear-gradient(135deg,var(--cyan),var(--blue),var(--violet));box-shadow:0 18px 48px rgba(103,232,249,.24);position:relative}
+.logo:before{content:"";position:absolute;left:11px;right:11px;top:12px;height:4px;background:#071018;border-radius:999px;box-shadow:0 8px 0 #071018,0 16px 0 #071018}
+.logo:after{content:"";position:absolute;right:7px;bottom:7px;width:12px;height:12px;border:3px solid #071018;border-radius:999px}
+.brand small{display:block;color:#91a4ba;font-size:12px;font-weight:600}.links{display:flex;gap:22px;color:#c7d4e2;font-size:14px}
+.hero{padding:92px 0 58px}.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}
+.tag{display:inline-flex;gap:9px;align-items:center;padding:8px 12px;border-radius:999px;background:rgba(103,232,249,.10);border:1px solid rgba(103,232,249,.22);font-size:13px;font-weight:900}
+.pulse{width:8px;height:8px;border-radius:999px;background:var(--green);box-shadow:0 0 0 8px rgba(134,239,172,.12)}
+h1{font-size:clamp(46px,7vw,84px);line-height:.9;letter-spacing:-.075em;margin:18px 0 20px}
+.grad{background:linear-gradient(90deg,#fff,#a5f3fc 34%,#dbeafe 62%,#ddd6fe 92%);-webkit-background-clip:text;color:transparent}
+.lead{font-size:18px;line-height:1.85;color:#c3d0de}.btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{padding:13px 18px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);font-weight:850}.primary{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#06101f;border:0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}.metric,.card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.045));border:1px solid var(--line);border-radius:26px;box-shadow:0 30px 90px rgba(0,0,0,.36)}
+.metric{padding:18px}.metric strong{display:block;font-size:30px}.metric span{font-size:13px;color:var(--muted)}
+.console{overflow:hidden}.console-head{display:flex;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:8px}.dot{width:10px;height:10px;border-radius:999px}.dot:nth-child(1){background:#ff7b7b}.dot:nth-child(2){background:#ffd166}.dot:nth-child(3){background:#86efac}
+.console-body,.panel,.feature,.road{padding:22px}.badge{display:inline-block;padding:7px 10px;border-radius:999px;background:rgba(252,211,77,.11);border:1px solid rgba(252,211,77,.2);font-size:12px;font-weight:900;color:#ffeaa7}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#07101a;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px;color:#dce9fb;font-size:12.5px;line-height:1.72;white-space:pre-wrap;overflow:auto}
+.section{padding:46px 0}.section h2{font-size:44px;letter-spacing:-.055em;margin:0 0 10px}.section p{color:#b9c8d8;line-height:1.82}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}.icon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(103,232,249,.16),rgba(196,181,253,.14));font-size:22px}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.info,.step,.row,.note{padding:14px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}.info span{color:#9fafc2;font-size:13px}
+.timeline{display:grid;gap:12px}.step small{color:var(--cyan);font-weight:900;letter-spacing:.08em}.plus{color:var(--green)}.minus{color:var(--red)}.warn{color:var(--amber)}
+.table{display:grid;gap:10px;margin-top:18px}.row{display:grid;grid-template-columns:1.05fr .6fr .9fr;gap:10px;color:#d8e5f7;font-size:14px}.pill{display:inline-block;padding:5px 9px;border-radius:999px;background:rgba(103,232,249,.12);font-size:12px;font-weight:850}
+.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}.road small{color:var(--cyan);font-weight:900}.footer{padding:62px 0;text-align:center;color:#8fa0b7}
+@media(max-width:900px){.grid,.cards,.workspace,.roadmap,.metrics,.info-grid{grid-template-columns:1fr}.links{display:none}.row{grid-template-columns:1fr}h1{font-size:52px}.section h2{font-size:34px}}
+</style>
+</head>
+<body>
+<header class="top"><nav class="wrap nav"><div class="brand"><span class="logo"></span><span>InfraDrift Studio<small>AI Infrastructure Drift & IaC Remediation Workspace</small></span></div><div class="links"><a href="#cap">Capabilities</a><a href="#work">Workspace</a><a href="#patch">Patch</a><a href="#road">Roadmap</a></div></nav></header>
+
+<main>
+<section class="hero wrap"><div class="grid"><div><div class="tag"><span class="pulse"></span>AI agents for Terraform, Kubernetes and deployment drift</div><h1>Detect infra drift. <span class="grad">Repair it safely.</span></h1><p class="lead">InfraDrift Studio 是一个面向云原生项目的 AI 基础设施漂移诊断与 IaC 修复工作台。它会读取 Terraform plan、Kubernetes manifest、Helm values、CI 部署日志、云资源快照和历史故障记录，自动发现配置漂移、权限偏差、资源规格不一致和发布风险，并生成可审查的 IaC patch、验证命令与回滚方案。</p><div class="btns"><a class="btn primary" href="#work">Open Drift Workspace</a><a class="btn" href="#patch">View IaC Patch</a></div><div class="metrics"><div class="metric"><strong>42</strong><span>漂移资源已聚类</span></div><div class="metric"><strong>6</strong><span>高风险配置差异</span></div><div class="metric"><strong>8 agents</strong><span>扫描、修复、验证、回滚协作</span></div></div></div><div class="card console"><div class="console-head"><div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><span style="color:#93a5ba;font-family:monospace">drift_run_7391</span></div><div class="console-body"><span class="badge">DRIFT DETECTED</span><h3>Production API deployment diverged from Terraform and Helm baseline</h3><div class="code">Loaded context:
+- terraform plan: 18 resources changed
+- helm values: api-prod.yaml
+- k8s manifests: 31 files
+- CI deploy logs: 9 runs
+- cloud snapshot: prod-us-east-1
+- 5 previous rollout incidents
+
+Drift Agent result:
+1. API deployment replicas: expected 8, actual 3
+2. HPA maxReplicas disabled after manual hotfix
+3. IAM policy has unmanaged wildcard action
+4. CPU requests lower than IaC baseline
+5. ingress timeout differs from Helm values
+
+Recommended remediation:
+restore declarative baseline + isolate manual hotfix + add policy guardrail</div></div></div></div></section>
+
+<section class="section wrap" id="cap"><h2>Built for infrastructure that changed outside code review.</h2><p>InfraDrift 的重点不是简单展示 Terraform plan，而是把 IaC、真实云资源、Kubernetes 状态、CI 部署日志和历史事故串成证据链，判断哪些漂移需要立即修复，哪些需要保留为受控例外。</p><div class="cards"><article class="card feature"><div class="icon">🧭</div><h3>Drift Correlation</h3><p>对比 Terraform、Helm、Kubernetes live state 和云资源快照，识别真实漂移。</p></article><article class="card feature"><div class="icon">🔐</div><h3>Policy Guardrails</h3><p>发现 IAM wildcard、网络暴露、资源限制缺失和不安全默认配置。</p></article><article class="card feature"><div class="icon">🛠</div><h3>IaC Remediation Patch</h3><p>生成 Terraform、Helm、YAML patch，并解释每个改动的风险与影响。</p></article><article class="card feature"><div class="icon">🔁</div><h3>Rollback & Exception Flow</h3><p>输出回滚命令、验证矩阵、例外登记和后续收敛计划。</p></article></div></section>
+
+<section class="section wrap" id="work"><h2>Drift workspace demo.</h2><p>下面展示一次生产 API 服务配置漂移诊断。Agent 会先对比声明式 IaC 与线上资源，再生成修复 patch 和验证矩阵。</p><div class="workspace"><section class="card panel"><h3>Drift Snapshot</h3><div class="info-grid"><div class="info"><strong>Environment</strong><span>prod-us-east-1</span></div><div class="info"><strong>Stack</strong><span>Terraform + Helm + Kubernetes</span></div><div class="info"><strong>Live Drift</strong><span>42 resources / 6 high risk</span></div><div class="info"><strong>Primary Service</strong><span>checkout-api</span></div></div><div class="code" style="margin-top:16px">Impact Map:
+checkout-api
+├─ replicas reduced from 8 to 3
+├─ HPA maxReplicas removed
+├─ IAM policy added unmanaged wildcard
+├─ CPU requests lower than baseline
+└─ ingress timeout changed manually
+
+Risk:
+• traffic spike may overload pods
+• wildcard IAM breaks least-privilege policy
+• next Terraform apply may overwrite manual hotfix unexpectedly
+• no exception record exists for production drift</div><div class="note" style="margin-top:14px">建议先恢复 HPA 与 replicas 基线，再把必要的紧急热修复转成受控 IaC exception，避免下一次部署意外覆盖。</div></section><section class="card panel"><h3>Agent Timeline</h3><div class="timeline"><div class="step"><small>STATE AGENT</small><h4>Compare declared and live state</h4><p>对比 Terraform state、Helm values、kubectl live state 与云资源快照。</p></div><div class="step"><small>RISK AGENT</small><h4>Rank drift by blast radius</h4><p>根据服务流量、权限范围、资源限制和历史事故给漂移排序。</p></div><div class="step"><small>PATCH AGENT</small><h4>Generate IaC remediation</h4><p>生成 Terraform、Helm 和 Kubernetes 配置修复 patch。</p></div><div class="step"><small>VALIDATION AGENT</small><h4>Prepare plan and rollback</h4><p>输出验证命令、diff 检查、回滚步骤和例外登记建议。</p></div></div></section></div></section>
+
+<section class="section wrap" id="patch"><h2>Generated IaC patch and validation.</h2><p>输出结果包含声明式修复、策略校验、部署验证、回滚命令和 PR 审查摘要。</p><div class="workspace"><section class="card panel"><h3>Generated Remediation Patch</h3><div class="code"><span class="minus">- replicas: 3</span>
+<span class="plus">+ replicas: 8</span>
+
+<span class="minus">- maxReplicas: null</span>
+<span class="plus">+ maxReplicas: 20</span>
+
+<span class="minus">- actions = ["*"]</span>
+<span class="plus">+ actions = ["sqs:SendMessage", "sqs:GetQueueAttributes"]</span>
+
+<span class="plus">+ policy_exception "prod_hotfix_2026_05" {</span>
+<span class="plus">+   owner = "platform-oncall"</span>
+<span class="plus">+   expires_at = "2026-06-15"</span>
+<span class="plus">+   reason = "temporary checkout traffic mitigation"</span>
+<span class="plus">+ }</span></div></section><section class="card panel"><h3>Validation Matrix</h3><div class="table"><div class="row"><span>terraform plan</span><span><span class="pill">PASS</span></span><span>only expected resources change</span></div><div class="row"><span>helm template</span><span><span class="pill">PASS</span></span><span>checkout-api manifest stable</span></div><div class="row"><span>policy guardrail</span><span><span class="pill">PASS</span></span><span>wildcard IAM removed</span></div><div class="row"><span>rollback readiness</span><span><span class="pill">READY</span></span><span>previous chart revision pinned</span></div></div></section></div></section>
+
+<section class="section wrap" id="road"><h2>Evaluation roadmap.</h2><p>后续计划使用多个真实开源 IaC 项目和模拟云资源快照，验证配置漂移识别、修复 patch 生成、策略校验和回滚计划能力。</p><div class="roadmap"><article class="card road"><small>Phase 01</small><h3>Terraform Drift Benchmark</h3><p>覆盖变量变更、手动热修复、状态不一致、资源规格和权限漂移。</p></article><article class="card road"><small>Phase 02</small><h3>Kubernetes Baseline Repair</h3><p>分析 replicas、HPA、requests/limits、ingress、configmap 和 secret 引用差异。</p></article><article class="card road"><small>Phase 03</small><h3>Policy-as-Code Review</h3><p>生成最小权限 patch、例外登记、到期清理和发布验证报告。</p></article></div></section>
+</main><footer class="footer wrap">InfraDrift Studio · AI Infrastructure Drift & IaC Remediation Workspace</footer>
+</body></html>
